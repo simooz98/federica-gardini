@@ -114,8 +114,8 @@
     }
 
     // ========== STAGGER ANIMATION FOR CARDS ==========
+    // Note: only stagger the fade-in effect, not the hover/expand transitions
     const cardGroups = [
-        document.querySelectorAll('.exp-card'),
         document.querySelectorAll('.timeline-item'),
         document.querySelectorAll('.impegno-card'),
     ];
@@ -123,6 +123,34 @@
     cardGroups.forEach((group) => {
         group.forEach((card, index) => {
             card.style.transitionDelay = `${index * 0.08}s`;
+        });
+    });
+
+    // ========== EXPANDABLE EXPERIENCE CARDS ==========
+    const expCards = document.querySelectorAll('.exp-card');
+
+    function toggleCard(card) {
+        const isExpanded = card.classList.toggle('expanded');
+        card.setAttribute('aria-expanded', String(isExpanded));
+        const details = card.querySelector('.exp-details');
+        if (details) details.setAttribute('aria-hidden', String(!isExpanded));
+    }
+
+    expCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+            // Avoid triggering when clicking on links/buttons inside the card
+            if (e.target.closest('a, button')) return;
+            toggleCard(card);
+        });
+
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleCard(card);
+            }
+            if (e.key === 'Escape' && card.classList.contains('expanded')) {
+                toggleCard(card);
+            }
         });
     });
 
