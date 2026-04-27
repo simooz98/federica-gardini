@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies (se in futuro userai un build system)
+node_modules/
+
+# Vercel
+.vercel
+
+# Env
+.env
+.env.local
+.env.*.local
+WhatsApp Image*.jpeg
